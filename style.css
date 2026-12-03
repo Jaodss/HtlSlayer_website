@@ -7,3 +7,10 @@ nav a{transition:color .3s ease}
 nav a.is-active{border-bottom:0}
 .nav-indicator{position:absolute;left:0;top:0;width:0;height:2px;background:var(--red);pointer-events:none;transform:translate(0,0);transition:transform .4s cubic-bezier(.2,.8,.2,1),width .4s cubic-bezier(.2,.8,.2,1)}
 @media(prefers-reduced-motion:reduce){nav a,.nav-indicator{transition:none}}
+.brand-group{display:flex;align-items:center;gap:20px}
+.language-switch{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);font:500 .68rem 'DM Mono',monospace}
+.language-switch button{border:0;padding:5px 7px;background:transparent;color:var(--muted);font:inherit;letter-spacing:.08em;cursor:pointer;transition:background-color .25s ease,color .25s ease}
+.language-switch button:hover,.language-switch button[aria-pressed="true"]{background:var(--red);color:var(--text)}
+.language-switch button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media(max-width:750px){.brand-group{gap:12px}}
+@media(prefers-reduced-motion:reduce){.language-switch button{transition:none}}

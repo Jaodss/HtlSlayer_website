@@ -11,12 +11,18 @@
 
 <body>
   <header class="site-header">
-    <a class="brand" href="#start">HTL<span>-</span>SLAYER</a>
+    <div class="brand-group">
+      <a class="brand" href="#start">HTL<span>-</span>SLAYER</a>
+      <div class="language-switch" role="group" aria-label="Language">
+        <button type="button" data-language="de" aria-pressed="true" lang="de">DE</button>
+        <button type="button" data-language="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+    </div>
     <nav>
-      <a href="#spiel">Das Spiel</a>
-      <a href="#stockwerke">Stockwerke</a>
-      <a href="#team">Team</a>
-      <a href="#impressum">Impressum</a>
+      <a href="#spiel" data-i18n="nav.game">Das Spiel</a>
+      <a href="#stockwerke" data-i18n="nav.floors">Stockwerke</a>
+      <a href="#team" data-i18n="nav.team">Team</a>
+      <a href="#impressum" data-i18n="nav.imprint">Impressum</a>
       <span class="nav-indicator" aria-hidden="true"></span>
     </nav>
   </header>
@@ -24,67 +30,67 @@
   <main>
     <section class="hero" id="start">
       <div class="hero-content">
-        <p class="eyebrow">EIN SCHULPROJEKT DER HTL PERG</p>
+        <p class="eyebrow" data-i18n="hero.eyebrow">EIN SCHULPROJEKT DER HTL PERG</p>
         <h1>HTL<span>-</span>SLAYER</h1>
-        <p class="hero-subtitle">Drei Stockwerke. Drei Programmiersprachen. Eine Schule, in der nichts mehr normal ist.
+        <p class="hero-subtitle" data-i18n="hero.subtitle">Drei Stockwerke. Drei Programmiersprachen. Eine Schule, in der nichts mehr normal ist.
         </p>
-        <a class="button" href="#spiel">Das Spiel entdecken <span>↓</span></a>
+        <a class="button" href="#spiel"><span data-i18n="hero.cta">Das Spiel entdecken</span> <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-bottom"><span>PYTHON</span><i></i><span>JAVA</span><i></i><span>LINUX</span></div>
     </section>
 
     <section class="section intro" id="spiel">
-      <p class="eyebrow">WILLKOMMEN IN DER HTL</p>
-      <h2>Der Unterricht ist heute etwas anders.</h2>
-      <p class="lead">HTL-Slayer ist ein Horror-Computerspiel, das an der HTL Perg spielt. Als Spieler erkundest du eine
+      <p class="eyebrow" data-i18n="intro.eyebrow">WILLKOMMEN IN DER HTL</p>
+      <h2 data-i18n="intro.title">Der Unterricht ist heute etwas anders.</h2>
+      <p class="lead" data-i18n="intro.lead">HTL-Slayer ist ein Horror-Computerspiel, das an der HTL Perg spielt. Als Spieler erkundest du eine
         scheinbar verlassene Schule, löst Rätsel, lernst grundlegende Programmierkonzepte kennen und stellst dich
         verschiedenen Gegnern und Bosskämpfen.</p>
-      <p>Was zunächst wie ein gewöhnlicher Schultag beginnt, entwickelt sich Schritt für Schritt zu einer
+      <p data-i18n="intro.description">Was zunächst wie ein gewöhnlicher Schultag beginnt, entwickelt sich Schritt für Schritt zu einer
         geheimnisvollen Geschichte. Hinter den Ereignissen steckt ein digitales System, dessen Kontrolle zunehmend
         verloren gegangen ist.</p>
       <div class="feature-grid">
         <article class="feature"><span class="feature-number">01</span>
-          <h3>Erkunden</h3>
-          <p>Untersuche Klassenzimmer, Gänge und verborgene Bereiche der HTL Perg.</p>
+          <h3 data-i18n="feature.explore.title">Erkunden</h3>
+          <p data-i18n="feature.explore.description">Untersuche Klassenzimmer, Gänge und verborgene Bereiche der HTL Perg.</p>
         </article>
         <article class="feature"><span class="feature-number">02</span>
-          <h3>Rätsel lösen</h3>
-          <p>Nutze dein Wissen und knacke Aufgaben, um neue Bereiche freizuschalten.</p>
+          <h3 data-i18n="feature.puzzles.title">Rätsel lösen</h3>
+          <p data-i18n="feature.puzzles.description">Nutze dein Wissen und knacke Aufgaben, um neue Bereiche freizuschalten.</p>
         </article>
         <article class="feature"><span class="feature-number">03</span>
-          <h3>Überleben</h3>
-          <p>Stelle dich ungewöhnlichen Gegnern und entdecke, was hinter ihnen steckt.</p>
+          <h3 data-i18n="feature.survive.title">Überleben</h3>
+          <p data-i18n="feature.survive.description">Stelle dich ungewöhnlichen Gegnern und entdecke, was hinter ihnen steckt.</p>
         </article>
       </div>
     </section>
 
     <section class="section floors" id="stockwerke">
-      <p class="eyebrow">DER WEG DURCH DIE SCHULE</p>
-      <h2>Drei Stockwerke. Eine immer düsterere Wahrheit.</h2>
+      <p class="eyebrow" data-i18n="floors.eyebrow">DER WEG DURCH DIE SCHULE</p>
+      <h2 data-i18n="floors.title">Drei Stockwerke. Eine immer düsterere Wahrheit.</h2>
       <div class="floor-list">
         <article class="floor">
-          <div class="floor-tag">01 / ERSTES STOCKWERK</div>
+          <div class="floor-tag" data-i18n="floor.one.tag">01 / ERSTES STOCKWERK</div>
           <div>
             <h3>Python</h3>
-            <p>Die Schule ist leer und die Ausgänge sind versperrt. Entdecke die ersten Hinweise, triff auf Chato und
+            <p data-i18n="floor.one.description">Die Schule ist leer und die Ausgänge sind versperrt. Entdecke die ersten Hinweise, triff auf Chato und
               finde heraus, wie du das Sicherheitssystem überwinden kannst.</p>
           </div>
           <span class="floor-symbol">01</span>
         </article>
         <article class="floor">
-          <div class="floor-tag">02 / ZWEITES STOCKWERK</div>
+          <div class="floor-tag" data-i18n="floor.two.tag">02 / ZWEITES STOCKWERK</div>
           <div>
             <h3>Java</h3>
-            <p>Die Grenzen zwischen echten Menschen und digitalen Abbildern verschwimmen. Nicht alles, was du siehst,
+            <p data-i18n="floor.two.description">Die Grenzen zwischen echten Menschen und digitalen Abbildern verschwimmen. Nicht alles, was du siehst,
               ist so, wie es scheint.</p>
           </div>
           <span class="floor-symbol">02</span>
         </article>
         <article class="floor">
-          <div class="floor-tag">03 / DRITTES STOCKWERK</div>
+          <div class="floor-tag" data-i18n="floor.three.tag">03 / DRITTES STOCKWERK</div>
           <div>
             <h3>Linux Bash</h3>
-            <p>Tief im System kommen die Hintergründe des Experiments ans Licht. Stelle dich der Ursache des Chaos und
+            <p data-i18n="floor.three.description">Tief im System kommen die Hintergründe des Experiments ans Licht. Stelle dich der Ursache des Chaos und
               versuche, die digitale Welt aufzuhalten.</p>
           </div>
           <span class="floor-symbol">03</span>
@@ -93,72 +99,72 @@
     </section>
 
     <section class="quote-section">
-      <a class="eyebrow" href="Console/console.html" aria-label="Secret console">SYSTEMMELDUNG</a>
+      <a class="eyebrow" href="Console/console.html" aria-label="Secret console" data-i18n="quote.label" data-i18n-aria-label="quote.aria">SYSTEMMELDUNG</a>
       <p class="quote">„DO NOT TRUST THE SCHOOL.“</p>
-      <p class="quote-caption">— Eine Nachricht, die besser nicht ignoriert werden sollte.</p>
+      <p class="quote-caption" data-i18n="quote.caption">— Eine Nachricht, die besser nicht ignoriert werden sollte.</p>
     </section>
 
     <section class="section team" id="team">
-      <p class="eyebrow">DIE ENTWICKLUNG</p>
-      <h2>Das Team hinter HTL-Slayer</h2>
-      <p class="lead">Sechs Schüler arbeiten gemeinsam an der Planung und Entwicklung des Spiels.</p>
+      <p class="eyebrow" data-i18n="team.eyebrow">DIE ENTWICKLUNG</p>
+      <h2 data-i18n="team.title">Das Team hinter HTL-Slayer</h2>
+      <p class="lead" data-i18n="team.lead">Sechs Schüler arbeiten gemeinsam an der Planung und Entwicklung des Spiels.</p>
       <div class="team-grid">
         <article>
           <h3>Jonas Brettbacher</h3>
-          <p>Projektmanagement, Programmierung</p>
+          <p data-i18n="team.jonas">Projektmanagement, Programmierung</p>
         </article>
         <article>
           <h3>Stefan Aistleitner</h3>
-          <p>Skript</p>
+          <p data-i18n="team.script">Skript</p>
         </article>
         <article>
           <h3>Emil Macho</h3>
-          <p>Skript</p>
+          <p data-i18n="team.script">Skript</p>
         </article>
         <article>
           <h3>Simon Hiebl</h3>
-          <p>Art Direction & 3D-Modellierung</p>
+          <p data-i18n="team.simon">Art Direction & 3D-Modellierung</p>
         </article>
         <article>
           <h3>Samuel Mühlberger</h3>
-          <p>Art Supervision & 3D-Modellierung</p>
+          <p data-i18n="team.samuel">Art Supervision & 3D-Modellierung</p>
         </article>
         <article>
           <h3>Marvin Prandner</h3>
-          <p>Programmierung</p>
+          <p data-i18n="team.programming">Programmierung</p>
         </article>
       </div>
     </section>
 
     <section class="closing">
-      <p class="eyebrow">BIST DU BEREIT?</p>
-      <h2>Die nächste Schulstunde wartet.</h2>
-      <p>Weitere Einblicke in das Projekt folgen während der Entwicklung.</p>
+      <p class="eyebrow" data-i18n="closing.eyebrow">BIST DU BEREIT?</p>
+      <h2 data-i18n="closing.title">Die nächste Schulstunde wartet.</h2>
+      <p data-i18n="closing.description">Weitere Einblicke in das Projekt folgen während der Entwicklung.</p>
     </section>
   </main>
 
   <footer id="impressum">
     <div class="footer-main">
       <div><a class="brand" href="#start">HTL<span>-</span>SLAYER</a>
-        <p class="footer-note">Ein Schulprojekt der HTL Perg.</p>
+        <p class="footer-note" data-i18n="footer.note">Ein Schulprojekt der HTL Perg.</p>
       </div>
       <div class="imprint">
-        <h2>Impressum</h2>
+        <h2 data-i18n="footer.imprint">Impressum</h2>
         <p>
-          <strong>Medieninhaber und für den Inhalt verantwortlich:</strong><br>
-          HTL-Slayer-Team<br>
-          HTL Perg<br>
+          <strong data-i18n="footer.responsible">Medieninhaber und für den Inhalt verantwortlich:</strong><br>
+          <span data-i18n="footer.team">HTL-Slayer-Team</span><br>
+          <span data-i18n="footer.school">HTL Perg</span><br>
           Machlandstraße 48, 4320 Perg<br>
-          Österreich
+          <span data-i18n="footer.country">Österreich</span>
         </p>
         <p>
-          <strong>Kontakt:</strong><br>
+          <strong data-i18n="footer.contact">Kontakt:</strong><br>
           20240070@students.htl-perg.ac.at<br>
           Tel.: 0670 4055540
         </p>
       </div>
     </div>
-    <div class="copyright">© 2026 HTL-Slayer – Schulprojekt</div>
+    <div class="copyright"><span data-i18n="footer.copyright">© 2026 HTL-Slayer – Schulprojekt</span></div>
   </footer>
   <script>
     (function () {
@@ -166,9 +172,148 @@
       var nav = header.querySelector("nav");
       var navLinks = Array.prototype.slice.call(nav.querySelectorAll("a"));
       var navIndicator = nav.querySelector(".nav-indicator");
+      var languageButtons = Array.prototype.slice.call(
+        document.querySelectorAll(".language-switch [data-language]")
+      );
+      var translations = {
+        de: {
+          "nav.game": "Das Spiel",
+          "nav.floors": "Stockwerke",
+          "nav.team": "Team",
+          "nav.imprint": "Impressum",
+          "hero.eyebrow": "EIN SCHULPROJEKT DER HTL PERG",
+          "hero.subtitle": "Drei Stockwerke. Drei Programmiersprachen. Eine Schule, in der nichts mehr normal ist.",
+          "hero.cta": "Das Spiel entdecken",
+          "intro.eyebrow": "WILLKOMMEN IN DER HTL",
+          "intro.title": "Der Unterricht ist heute etwas anders.",
+          "intro.lead": "HTL-Slayer ist ein Horror-Computerspiel, das an der HTL Perg spielt. Als Spieler erkundest du eine scheinbar verlassene Schule, löst Rätsel, lernst grundlegende Programmierkonzepte kennen und stellst dich verschiedenen Gegnern und Bosskämpfen.",
+          "intro.description": "Was zunächst wie ein gewöhnlicher Schultag beginnt, entwickelt sich Schritt für Schritt zu einer geheimnisvollen Geschichte. Hinter den Ereignissen steckt ein digitales System, dessen Kontrolle zunehmend verloren gegangen ist.",
+          "feature.explore.title": "Erkunden",
+          "feature.explore.description": "Untersuche Klassenzimmer, Gänge und verborgene Bereiche der HTL Perg.",
+          "feature.puzzles.title": "Rätsel lösen",
+          "feature.puzzles.description": "Nutze dein Wissen und knacke Aufgaben, um neue Bereiche freizuschalten.",
+          "feature.survive.title": "Überleben",
+          "feature.survive.description": "Stelle dich ungewöhnlichen Gegnern und entdecke, was hinter ihnen steckt.",
+          "floors.eyebrow": "DER WEG DURCH DIE SCHULE",
+          "floors.title": "Drei Stockwerke. Eine immer düsterere Wahrheit.",
+          "floor.one.tag": "01 / ERSTES STOCKWERK",
+          "floor.one.description": "Die Schule ist leer und die Ausgänge sind versperrt. Entdecke die ersten Hinweise, triff auf Chato und finde heraus, wie du das Sicherheitssystem überwinden kannst.",
+          "floor.two.tag": "02 / ZWEITES STOCKWERK",
+          "floor.two.description": "Die Grenzen zwischen echten Menschen und digitalen Abbildern verschwimmen. Nicht alles, was du siehst, ist so, wie es scheint.",
+          "floor.three.tag": "03 / DRITTES STOCKWERK",
+          "floor.three.description": "Tief im System kommen die Hintergründe des Experiments ans Licht. Stelle dich der Ursache des Chaos und versuche, die digitale Welt aufzuhalten.",
+          "quote.label": "SYSTEMMELDUNG",
+          "quote.aria": "Geheime Konsole",
+          "quote.caption": "— Eine Nachricht, die besser nicht ignoriert werden sollte.",
+          "team.eyebrow": "DIE ENTWICKLUNG",
+          "team.title": "Das Team hinter HTL-Slayer",
+          "team.lead": "Sechs Schüler arbeiten gemeinsam an der Planung und Entwicklung des Spiels.",
+          "team.jonas": "Projektmanagement, Programmierung",
+          "team.script": "Skript",
+          "team.simon": "Art Direction & 3D-Modellierung",
+          "team.samuel": "Art Supervision & 3D-Modellierung",
+          "team.programming": "Programmierung",
+          "closing.eyebrow": "BIST DU BEREIT?",
+          "closing.title": "Die nächste Schulstunde wartet.",
+          "closing.description": "Weitere Einblicke in das Projekt folgen während der Entwicklung.",
+          "footer.note": "Ein Schulprojekt der HTL Perg.",
+          "footer.imprint": "Impressum",
+          "footer.responsible": "Medieninhaber und für den Inhalt verantwortlich:",
+          "footer.team": "HTL-Slayer-Team",
+          "footer.school": "HTL Perg",
+          "footer.country": "Österreich",
+          "footer.contact": "Kontakt:",
+          "footer.copyright": "© 2026 HTL-Slayer – Schulprojekt"
+        },
+        en: {
+          "nav.game": "The Game",
+          "nav.floors": "Floors",
+          "nav.team": "Team",
+          "nav.imprint": "Legal Notice",
+          "hero.eyebrow": "A SCHOOL PROJECT BY A HTL PERG PROJECT GROUP",
+          "hero.subtitle": "Three floors. Three programming languages. One school where nothing is normal anymore.",
+          "hero.cta": "Discover the game",
+          "intro.eyebrow": "WELCOME TO HTL PERG",
+          "intro.title": "Class is a little 'different' today.",
+          "intro.lead": "HTL-Slayer is a horror video game set at HTL Perg. As the player, you explore an apparently abandoned school, solve puzzles, learn basic programming concepts, and face various enemies and boss fights.",
+          "intro.description": "What begins as an ordinary school day gradually unfolds into a mysterious story. Behind the events lies a digital system that is increasingly slipping out of control.",
+          "feature.explore.title": "Explore",
+          "feature.explore.description": "Search classrooms, corridors, and hidden areas of HTL Perg.",
+          "feature.puzzles.title": "Solve puzzles",
+          "feature.puzzles.description": "Use your knowledge to crack challenges and unlock new areas.",
+          "feature.survive.title": "Survive",
+          "feature.survive.description": "Face unusual enemies and discover what lies behind them.",
+          "floors.eyebrow": "THE WAY THROUGH THE SCHOOL",
+          "floors.title": "Three floors. An ever darker truth.",
+          "floor.one.tag": "01 / FIRST FLOOR",
+          "floor.one.description": "The school is empty and the exits are locked. Discover the first clues, encounter Chato, and find out how to overcome the security system.",
+          "floor.two.tag": "02 / SECOND FLOOR",
+          "floor.two.description": "The line between real people and digital copies begins to blur. Not everything you see is what it seems.",
+          "floor.three.tag": "03 / THIRD FLOOR",
+          "floor.three.description": "Deep within the system, the experiment's secrets come to light. Face the source of the chaos and try to stop the digital world.",
+          "quote.label": "SYSTEM MESSAGE",
+          "quote.aria": "Secret console",
+          "quote.caption": "— A message you would be wise not to ignore.",
+          "team.eyebrow": "DEVELOPMENT",
+          "team.title": "The team behind HTL-Slayer",
+          "team.lead": "Six students are working together to plan and develop the game.",
+          "team.jonas": "Project management, programming",
+          "team.script": "Scriptwriting",
+          "team.simon": "Art direction & 3D modelling",
+          "team.samuel": "Art supervision & 3D modelling",
+          "team.programming": "Programming",
+          "closing.eyebrow": "ARE YOU READY?",
+          "closing.title": "The next class is waiting.",
+          "closing.description": "More project updates will follow as development continues.",
+          "footer.note": "A school project by HTL Perg.",
+          "footer.imprint": "Legal Notice",
+          "footer.responsible": "Publisher and responsible for the content:",
+          "footer.team": "HTL-Slayer Team",
+          "footer.school": "HTL Perg",
+          "footer.country": "Austria",
+          "footer.contact": "Contact:",
+          "footer.copyright": "© 2026 HTL-Slayer – School Project"
+        }
+      };
       var sections = navLinks.map(function (link) {
         return document.querySelector(link.hash);
       }).filter(Boolean);
+
+      function setLanguage(language) {
+        var copy = translations[language];
+        if (!copy) {
+          throw new Error("Unsupported language: " + language);
+        }
+
+        document.documentElement.lang = language;
+        Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (element) {
+          var key = element.getAttribute("data-i18n");
+          if (!Object.prototype.hasOwnProperty.call(copy, key)) {
+            throw new Error("Missing " + language + " translation: " + key);
+          }
+          element.textContent = copy[key];
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria-label]"), function (element) {
+          var key = element.getAttribute("data-i18n-aria-label");
+          if (!Object.prototype.hasOwnProperty.call(copy, key)) {
+            throw new Error("Missing " + language + " translation: " + key);
+          }
+          element.setAttribute("aria-label", copy[key]);
+        });
+
+        languageButtons.forEach(function (button) {
+          button.setAttribute("aria-pressed", String(button.getAttribute("data-language") === language));
+        });
+        document.title = language === "en"
+          ? "HTL-Slayer | Welcome to HTL Perg"
+          : "HTL-Slayer | Willkommen an der HTL Perg";
+        document.querySelector('meta[name="description"]').setAttribute(
+          "content",
+          language === "en"
+            ? "HTL-Slayer – a horror video game set at HTL Perg."
+            : "HTL-Slayer – ein Horror-Computerspiel an der HTL Perg."
+        );
+      }
 
       function updateActiveLink() {
         var headerBottom = header.getBoundingClientRect().bottom;
@@ -202,8 +347,16 @@
         }
       }
 
+      languageButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          setLanguage(button.getAttribute("data-language"));
+          updateActiveLink();
+        });
+      });
+
       window.addEventListener("scroll", updateActiveLink, { passive: true });
       window.addEventListener("resize", updateActiveLink);
+      setLanguage("de");
       updateActiveLink();
     })();
   </script>
