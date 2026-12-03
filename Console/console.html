@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8">
+    <title>HTL-Slayer // SYSTEM CONSOLE</title>
+    <meta name="robots" content="noindex">
+    <meta name="googlebot" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+    <link rel="stylesheet" href="css/jquery.terminal.min.css">
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #07080a;
+      }
+
+      body {
+        position: relative;
+        background:
+          radial-gradient(circle at 80% 20%, rgba(255, 38, 56, 0.11), transparent 28rem),
+          linear-gradient(135deg, #07080a, #12080b 70%, #090a0d);
+        font-family: "DM Mono", "Courier New", monospace;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          0deg,
+          transparent 0,
+          transparent 3px,
+          rgba(255, 255, 255, 0.018) 4px
+        );
+      }
+
+      #console {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+
+      .back-button {
+        position: fixed;
+        top: 18px;
+        right: 18px;
+        z-index: 3;
+        padding: 11px 16px;
+        border: 1px solid #ff2638;
+        background: #ff2638;
+        color: #fff;
+        font: 700 0.8rem "DM Mono", "Courier New", monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .back-button:hover,
+      .back-button:focus-visible {
+        background: #c91627;
+        border-color: #ff6874;
+      }
+
+      .terminal {
+        --size: 1.08;
+        --color: #f1f0ed;
+        --background: transparent;
+        --link-color: #ff2638;
+        --link-color-hover: #ff6874;
+        height: 100%;
+        padding: 24px;
+        box-sizing: border-box;
+        text-shadow: 0 0 10px rgba(241, 240, 237, 0.08);
+      }
+
+      .terminal,
+      .terminal-output > :not(.raw) a,
+      .cmd {
+        font-family: "DM Mono", "Courier New", monospace;
+      }
+
+      .terminal-output div {
+        line-height: 1.45;
+      }
+
+      .prompt {
+        color: #ff2638;
+      }
+
+      .terminal-error,
+      .error {
+        color: #ff6874 !important;
+      }
+
+      .terminal-success {
+        color: #9cff57;
+      }
+
+      .terminal-muted {
+        color: #85878f;
+      }
+
+      @media (max-width: 600px) {
+        .back-button {
+          top: 10px;
+          right: 10px;
+          padding: 9px 11px;
+          font-size: 0.7rem;
+        }
+
+        .terminal {
+          --size: 1;
+          padding: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="console" role="application" aria-label="HTL-Slayer System Console"></div>
+    <a class="back-button" href="../index.html">← Back to site</a>
+
+    <script src="js/jquery-1.7.1.min.js"></script>
+    <script src="js/jquery.terminal.min.js"></script>
+    <script src="js/unix_formatting.js"></script>
+    <script>
+      (function () {
+        "use strict";
+
+        var currentPath = "/";
+        var exitUnlocked = false;
+        var fs = {
+          "/": ["home", "logs", "system", "README.txt"],
+          "/home": ["player", "team"],
+          "/home/player": [],
+          "/home/team": [],
+          "/logs": ["security.log", "system.log"],
+          "/system": ["core.dat", "secrets.dat", "status"]
+        };
+
+        var files = {
+          "/README.txt": "HTL-SLAYER SYSTEM CONSOLE\nBuild: 1.0.0\nStatus: EMERGENCY MODE\nType 'help' to list available commands.",
+          "/logs/security.log": "[08:12] Door controller disconnected\n[08:14] 3 unauthorized entities detected\n[08:17] Exit protocol locked",
+          "/logs/system.log": "[07:55] System boot successful\n[08:10] UNKNOWN PROCESS: CHATO\n[08:11] Root access revoked",
+          "/system/status": "NETWORK: OFFLINE\nDOORS: LOCKED\nCAMPUS: DARK\nINTEGRITY: 68%",
+          "/system/core.dat": "[ENCRYPTED]\nRecovery key fragment: HTL-PERG-2026",
+          "/system/secrets.dat": "[CLASSIFIED]\nSecurity AI alias: CHATO\nDo not trust the school."
+        };
+
+        function resolvePath(path) {
+          if (!path) {
+            return currentPath;
+          }
+          if (path === "~") {
+            return "/home/player";
+          }
+          if (path === "..") {
+            var parts = currentPath.split("/").filter(Boolean);
+            parts.pop();
+            return "/" + parts.join("/");
+          }
+          if (path.charAt(0) === "/") {
+            return path.replace(/\/+$/, "") || "/";
+          }
+          var result = currentPath === "/" ? "/" + path : currentPath + "/" + path;
+          return result.replace(/\/+/g, "/").replace(/\/+$/, "") || "/";
+        }
+
+        function normalizeAbsolutePath(path) {
+          var absolute = resolvePath(path);
+          var stack = [];
+          absolute.split("/").filter(Boolean).forEach(function (part) {
+            if (part === "..") {
+              stack.pop();
+            } else if (part !== ".") {
+              stack.push(part);
+            }
+          });
+          return "/" + stack.join("/");
+        }
+
+        function escapeHtml(value) {
+          return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+        }
+
+        function formatTable(items) {
+          return $.terminal.apply_formatters("[[" + items.join("  ") + "]]");
+        }
+
+        var commands = {
+          help: function () {
+            this.echo(
+              "\n[[b;#ff2638;]AVAILABLE COMMANDS]\n" +
+              "  help       - show this command list\n" +
+              "  clear      - clear the terminal\n" +
+              "  about      - show project information\n" +
+              "  team       - list the development team\n" +
+              "  status     - inspect the school system\n" +
+              "  ls         - list files in the current directory\n" +
+              "  pwd        - print the current directory\n" +
+              "  cd <dir>   - change directory\n" +
+              "  cat <file> - read a file\n" +
+              "  scan       - scan for anomalies\n" +
+              "  unlock <alias> <key> - unlock the exit protocol\n" +
+              "  date       - display the current date and time\n" +
+              "  whoami     - display the active identity\n" +
+              "  echo <text>- print text"
+            );
+          },
+          clear: function () {
+            this.clear();
+          },
+          about: function () {
+            this.echo(
+              "\n[[b;#ff2638;]HTL-SLAYER]\n" +
+              "Ein Horror-Computerspiel an der HTL Perg.\n" +
+              "Drei Stockwerke. Drei Programmiersprachen. Eine Schule, in der nichts mehr normal ist."
+            );
+          },
+          team: function () {
+            this.echo(
+              "\n[[b;#ff2638;]ENTWICKLUNGSTEAM]\n" +
+              "Jonas Brettbacher  - Projektmanagement, Programmierung\n" +
+              "Stefan Aistleitner - Skript\n" +
+              "Emil Macho         - Skript\n" +
+              "Simon Hiebl        - Blender\n" +
+              "Samuel Mühlberger  - Blender\n" +
+              "Marvin Prandner    - Programmierung"
+            );
+          },
+          status: function () {
+            this.echo(
+              "\n[[b;#ff2638;]HTL PERG // SYSTEM STATUS]\n" +
+              "[[b;#9cff57;]CAMPUS]       DARK\n" +
+              (exitUnlocked
+                ? "[[b;#9cff57;]EXIT NODES]    UNLOCKED\n"
+                : "[[b;#ff6874;]EXIT NODES]    3/3 LOCKED\n") +
+              "[[b;#ff6874;]SECURITY AI]   UNRESPONSIVE\n" +
+              "[[b;#9cff57;]INTEGRITY]     68%\n" +
+              "[[b;#85878f;]NETWORK]       OFFLINE"
+            );
+          },
+          ls: function () {
+            var path = normalizeAbsolutePath(arguments[0] || currentPath);
+            var entries = fs[path];
+            if (!entries) {
+              this.error("ls: no such directory: " + escapeHtml(path));
+              return;
+            }
+            this.echo(entries.map(function (entry) {
+              var isDir = fs[path + "/" + entry] ? "directory" : "file";
+              return isDir === "directory"
+                ? "[[b;#ff2638;]" + escapeHtml(entry) + "/]"
+                : escapeHtml(entry);
+            }).join("  "));
+          },
+          pwd: function () {
+            this.echo(currentPath);
+          },
+          cd: function (path) {
+            if (!path) {
+              currentPath = "/home/player";
+              this.set_prompt("[[" + "b;#ff2638;" + "]visitor@htl-perg:[" + "b;#f1f0ed;" + "]" +
+                "~" + "[[" + "b;#ff2638;" + "]$ ]]");
+              return;
+            }
+            var target = normalizeAbsolutePath(path);
+            if (!fs[target]) {
+              this.error("cd: no such directory: " + escapeHtml(path));
+              return;
+            }
+            currentPath = target;
+            var displayPath = target === "/home/player" ? "~" : target;
+            this.set_prompt("[[" + "b;#ff2638;" + "]visitor@htl-perg:[" + "b;#f1f0ed;" + "]" +
+              displayPath + "[[" + "b;#ff2638;" + "]$ ]]");
+          },
+          cat: function (path) {
+            if (!path) {
+              this.error("cat: missing file operand");
+              return;
+            }
+            var target = normalizeAbsolutePath(path);
+            if (typeof files[target] === "undefined") {
+              this.error("cat: " + escapeHtml(path) + ": no such file");
+              return;
+            }
+            this.echo(escapeHtml(files[target]));
+          },
+          scan: function () {
+            var term = this;
+            term.pause();
+            var frames = [
+              "Scanning first floor",
+              "Scanning second floor",
+              "Scanning third floor",
+              "Analyzing anomalies"
+            ];
+            var index = 0;
+
+            function next() {
+              if (index < frames.length) {
+                term.echo("[[b;#85878f;]" + frames[index++] + "...]");
+                setTimeout(next, 350);
+              } else {
+                term.echo("\n[[b;#ff6874;]ANOMALY DETECTED]\n" +
+                  "Origin: UNKNOWN\n" +
+                  "Process: CHATO\n" +
+                  "Recommendation: DO NOT TRUST THE SCHOOL.");
+                term.resume();
+              }
+            }
+            next();
+          },
+          unlock: function (alias, key) {
+            if (exitUnlocked) {
+              this.echo("[[b;#9cff57;]EXIT PROTOCOL ALREADY UNLOCKED]");
+              return;
+            }
+            if (!alias || !key) {
+              this.error("Usage: unlock <alias> <key>");
+              this.echo("Hint: inspect /system/secrets.dat and /system/core.dat.");
+              return;
+            }
+            if (alias.toUpperCase() !== "CHATO" || key.toUpperCase() !== "HTL-PERG-2026") {
+              this.error("ACCESS DENIED: invalid alias or recovery key.");
+              return;
+            }
+            exitUnlocked = true;
+            this.echo(
+              "\n[[b;#9cff57;]ACCESS GRANTED]\n" +
+              "Security AI verified: CHATO\n" +
+              "Recovery key accepted.\n" +
+              "EXIT PROTOCOL UNLOCKED."
+            );
+          },
+          date: function () {
+            this.echo(new Date().toString());
+          },
+          whoami: function () {
+            this.echo("visitor");
+          },
+          echo: function () {
+            this.echo(Array.prototype.slice.call(arguments).join(" "));
+          }
+        };
+
+        jQuery(function ($) {
+          $("#console").terminal(commands, {
+            greetings:
+              "[[b;#ff2638;]HTL-SLAYER // EMERGENCY SYSTEM CONSOLE]\n" +
+              "[[b;#85878f;]Connection established. Local terminal active.]\n" +
+              "Type [[b;#ff2638;]help] for available commands.\n",
+            prompt: "[[b;#ff2638;]visitor@htl-perg:[[b;#f1f0ed;]~[[b;#ff2638;]$ ]]",
+            name: "htl-slayer",
+            scrollOnEcho: true,
+            completion: Object.keys(commands).concat(["/system", "/logs", "/home", "/README.txt"]),
+            checkArity: false
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
