@@ -340,8 +340,8 @@
 
         if (activeLink) {
           navIndicator.style.width = activeLink.offsetWidth + "px";
-          navIndicator.style.transform = "translate(" + activeLink.offsetLeft + "px, " +
-            (activeLink.offsetTop + activeLink.offsetHeight - 2) + "px)";
+          navIndicator.style.left = activeLink.offsetLeft + "px";
+          navIndicator.style.top = (activeLink.offsetTop + activeLink.offsetHeight - 2) + "px";
         } else {
           navIndicator.style.width = "0";
         }
