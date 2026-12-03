@@ -17,6 +17,7 @@
       <a href="#stockwerke">Stockwerke</a>
       <a href="#team">Team</a>
       <a href="#impressum">Impressum</a>
+      <span class="nav-indicator" aria-hidden="true"></span>
     </nav>
   </header>
 
@@ -162,13 +163,16 @@
   <script>
     (function () {
       var header = document.querySelector(".site-header");
-      var navLinks = Array.prototype.slice.call(header.querySelectorAll("nav a"));
+      var nav = header.querySelector("nav");
+      var navLinks = Array.prototype.slice.call(nav.querySelectorAll("a"));
+      var navIndicator = nav.querySelector(".nav-indicator");
       var sections = navLinks.map(function (link) {
         return document.querySelector(link.hash);
       }).filter(Boolean);
 
       function updateActiveLink() {
-        var activationLine = header.getBoundingClientRect().bottom + 1;
+        var headerBottom = header.getBoundingClientRect().bottom;
+        var activationLine = headerBottom + (window.innerHeight - headerBottom) * 0.5;
         var activeSection = null;
 
         sections.forEach(function (section) {
@@ -177,15 +181,25 @@
           }
         });
 
+        var activeLink = null;
         navLinks.forEach(function (link) {
           var isActive = activeSection && link.hash === "#" + activeSection.id;
           link.classList.toggle("is-active", Boolean(isActive));
           if (isActive) {
+            activeLink = link;
             link.setAttribute("aria-current", "location");
           } else {
             link.removeAttribute("aria-current");
           }
         });
+
+        if (activeLink) {
+          navIndicator.style.width = activeLink.offsetWidth + "px";
+          navIndicator.style.transform = "translate(" + activeLink.offsetLeft + "px, " +
+            (activeLink.offsetTop + activeLink.offsetHeight - 2) + "px)";
+        } else {
+          navIndicator.style.width = "0";
+        }
       }
 
       window.addEventListener("scroll", updateActiveLink, { passive: true });
