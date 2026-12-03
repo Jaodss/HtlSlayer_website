@@ -38,7 +38,7 @@
       <p class="lead">HTL-Slayer ist ein Horror-Computerspiel, das an der HTL Perg spielt. Als Spieler erkundest du eine
         scheinbar verlassene Schule, löst Rätsel, lernst grundlegende Programmierkonzepte kennen und stellst dich
         verschiedenen Gegnern und Bosskämpfen.</p>
-      <p>Was zunächst wie ein ungewöhnlicher Schultag beginnt, entwickelt sich Schritt für Schritt zu einer
+      <p>Was zunächst wie ein gewöhnlicher Schultag beginnt, entwickelt sich Schritt für Schritt zu einer
         geheimnisvollen Geschichte. Hinter den Ereignissen steckt ein digitales System, dessen Kontrolle zunehmend
         verloren gegangen ist.</p>
       <div class="feature-grid">
@@ -159,6 +159,40 @@
     </div>
     <div class="copyright">© 2026 HTL-Slayer – Schulprojekt</div>
   </footer>
+  <script>
+    (function () {
+      var header = document.querySelector(".site-header");
+      var navLinks = Array.prototype.slice.call(header.querySelectorAll("nav a"));
+      var sections = navLinks.map(function (link) {
+        return document.querySelector(link.hash);
+      }).filter(Boolean);
+
+      function updateActiveLink() {
+        var activationLine = header.getBoundingClientRect().bottom + 1;
+        var activeSection = null;
+
+        sections.forEach(function (section) {
+          if (section.getBoundingClientRect().top <= activationLine) {
+            activeSection = section;
+          }
+        });
+
+        navLinks.forEach(function (link) {
+          var isActive = activeSection && link.hash === "#" + activeSection.id;
+          link.classList.toggle("is-active", Boolean(isActive));
+          if (isActive) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      window.addEventListener("scroll", updateActiveLink, { passive: true });
+      window.addEventListener("resize", updateActiveLink);
+      updateActiveLink();
+    })();
+  </script>
 </body>
 
 </html>
